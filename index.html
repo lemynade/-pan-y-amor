@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>𝓟𝓪𝓷 𝔂 𝓐𝓶𝓸𝓻</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #121212; color: #fff; }
+  header { background: #b56576; padding: 20px; text-align: center; }
+  header h1 { font-family: "Brush Script MT", cursive; font-size: 3rem; margin: 0; color: #ffdde1; text-shadow: 2px 2px #000; }
+  nav { text-align: center; margin: 15px 0; }
+  nav button { background: #ff87ab; border: none; padding: 10px 20px; margin: 5px; border-radius: 25px; cursor: pointer; font-weight: bold; color: #fff; transition: 0.3s; }
+  nav button:hover { background: #ffb3c6; }
+  .cake-gallery { display: flex; overflow-x: auto; gap: 20px; padding: 20px; }
+  .cake { flex: 0 0 auto; background: #222; border-radius: 15px; padding: 15px; text-align: center; width: 250px; box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+  .cake img { max-width: 100%; border-radius: 10px; }
+  .checkout { padding: 20px; background: #1e1e1e; margin: 20px; border-radius: 15px; }
+  input, select, textarea { width: 95%; padding: 10px; margin: 10px 0; border-radius: 10px; border: none; }
+  button.submit { background: #ff87ab; color: #fff; font-weight: bold; padding: 12px 20px; border: none; border-radius: 15px; cursor: pointer; transition: 0.3s; }
+  button.submit:hover { background: #ffb3c6; }
+  .receipt { background: #2e2e2e; padding: 15px; margin: 20px; border-radius: 15px; }
+  .reviews { padding: 20px; background: #1a1a1a; border-radius: 15px; margin: 20px; }
+  .reviews h2 { margin-top: 0; }
+  footer { background: #b56576; text-align: center; padding: 15px; margin-top: 20px; color: #fff; }
+  #shopContent { display: none; }
+  #createAccount { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+  #createAccount form { background: #1e1e1e; padding: 20px; border-radius: 15px; box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+  .popup { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999; }
+  .popup-content { background: #1e1e1e; padding:30px; border-radius:15px; text-align:center; max-width:400px; width:90%; }
+  .close-btn { margin-top: 20px; background-color: #ff4f71; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; }
+  
+  /* New button styles */
+  .btn-add-cart {
+    background: linear-gradient(135deg, #ff87ab 0%, #ff6b9d 100%);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 135, 171, 0.3);
+    margin-top: 10px;
+    width: 100%;
+  }
+  .btn-add-cart:hover {
+    background: linear-gradient(135deg, #ffb3c6 0%, #ff87ab 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 135, 171, 0.4);
+  }
+  .btn-add-cart:active {
+    transform: translateY(0);
+  }
+  
+  .btn-review {
+    background: linear-gradient(135deg, #6a5acd 0%, #836fff 100%);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(106, 90, 205, 0.3);
+    margin-top: 10px;
+  }
+  .btn-review:hover {
+    background: linear-gradient(135deg, #836fff 0%, #9d8dff 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(106, 90, 205, 0.4);
+  }
+  .btn-review:active {
+    transform: translateY(0);
+  }
+  
+  .btn-download {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    margin-top: 10px;
+  }
+  .btn-download:hover {
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+  }
+  .btn-download:active {
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Create Account -->
+<section id="createAccount">
+  <h1>🍰 Create Account</h1>
+  <form onsubmit="createAccount(event)">
+    <input type="text" placeholder="Full Name" required id="userName">
+    <input type="text" placeholder="Contact Number" required id="userContact">
+    <input type="text" placeholder="Address" required id="userAddress">
+    <input type="date" placeholder="Birthdate" required id="userBirthdate">
+    <button type="submit" class="submit">Create Account</button>
+  </form>
+</section>
+
+<!-- Shop Content -->
+<div id="shopContent">
+  <header>
+    <h1>🍰 𝓟𝓪𝓷 𝔂 𝓐𝓶𝓸𝓻 🍰</h1>
+  </header>
+
+  <nav>
+    <button onclick="scrollToSection('cakes')">Cakes</button>
+    <button onclick="scrollToSection('checkout')">Checkout</button>
+    <button onclick="scrollToSection('reviews')">Reviews</button>
+  </nav>
+
+  <!-- Cakes -->
+  <section id="cakes" class="cake-gallery">
+    <!-- Chocolate Cake -->
+    <div class="cake">
+      <img src="https://imgur.com/a/1Kgx2Y1/200x150.png?text=Chocolate+Cake" alt="Chocolate Cake">
+      <h3>Chocolate Delight</h3>
+      <p>Rich chocolate layered cake</p>
+      <label>Size:
+        <select class="cakeSize">
+          <option value="120">Small (+₱120)</option>
+          <option value="320">Medium (+₱340)</option>
+          <option value="360">Large (+₱360)</option>
+        </select>
+      </label>
+      <label>Add-ons:
+        <select class="cakeAddons" multiple>
+          <option value="30">Extra Chocolate (+₱30)</option>
+          <option value="20">Choco Chips (+₱20)</option>
+          <option value="40">Caramel Drizzle (+₱40)</option>
+        </select>
+      </label>
+      <p>Base Price: ₱450</p>
+      <button class="btn-add-cart" onclick="addToCart(this, 450)">🛒 Add to Cart</button>
+    </div>
+    <!-- Vanilla Cake -->
+    <div class="cake">
+      <img src="https://imgur.com/a/7Ou4dUo/200x150.png?text=Vanilla+Cake" alt="Vanilla Cake">
+      <h3>Vanilla Dream</h3>
+      <p>Classic vanilla cake with cream</p>
+      <label>Size:
+        <select class="cakeSize">
+          <option value="90">Small (+₱90)</option>
+          <option value="180">Medium (+₱180)</option>
+          <option value="350">Large (+₱350)</option>
+        </select>
+      </label>
+      <label>Add-ons:
+        <select class="cakeAddons" multiple>
+          <option value="60">Strawberries (+₱60)</option>
+          <option value="35">Blueberries (+₱35)</option>
+          <option value="55">Whipped Cream (+₱5)</option>
+        </select>
+      </label>
+      <p>Base Price: ₱400</p>
+      <button class="btn-add-cart" onclick="addToCart(this, 400)">🛒 Add to Cart</button>
+    </div>
+    <!-- Red Velvet Cake -->
+    <div class="cake">
+      <img src="https://imgur.com/a/VKh5KpS/200x150.png?text=Red+Velvet" alt="Red Velvet Cake">
+      <h3>Red Velvet</h3>
+      <p>Delicious red velvet cake</p>
+      <label>Size:
+        <select class="cakeSize">
+          <option value="150">Small (+₱150)</option>
+          <option value="200">Medium (+₱200)</option>
+          <option value="300">Large (+₱300)</option>
+        </select>
+      </label>
+      <label>Add-ons:
+        <select class="cakeAddons" multiple>
+          <option value="60">Cream Cheese (+₱60)</option>
+          <option value="35">Sprinkles (+₱35)</option>
+          <option value="55">Choco Drizzle (+₱55)</option>
+        </select>
+      </label>
+      <p>Base Price: ₱450</p>
+      <button class="btn-add-cart" onclick="addToCart(this, 450)">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Checkout -->
+  <section id="checkout" class="checkout">
+    <h2>Checkout</h2>
+    <form onsubmit="placeOrder(event)">
+      <input type="text" placeholder="Name" id="checkoutName" required>
+      <input type="text" placeholder="Address" id="checkoutAddress" required>
+      <input type="text" placeholder="Contact Number" id="checkoutContact" required>
+      <select id="paymentMode" required>
+        <option value="" disabled selected>Mode of Payment</option>
+        <option>Cash on Delivery</option>
+        <option>Credit/Debit Card</option>
+        <option>GCash</option>
+      </select>
+      <button type="submit" class="submit">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Receipt -->
+  <section class="receipt" id="receipt">
+    <h2>🧾 Receipt</h2>
+    <div id="receiptContent">No orders yet.</div>
+    <button class="btn-download" onclick="downloadReceipt()">📥 Download Receipt</button>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="reviews">
+    <h2>⭐ Customer Reviews</h2>
+    <p>"Super sarap ng cake! Legit." - Maria</p>
+    <p>"Ang bilis ng delivery. Perfect gift!" - John</p>
+    <textarea id="userReview" placeholder="Leave your review..."></textarea>
+    <button class="btn-review" onclick="addReview()">⭐ Submit Review</button>
+    <div id="extraReviews"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Sweet Haven Cake Shop. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<!-- Order Popup -->
+<div class="popup" id="orderPopup">
+  <div class="popup-content">
+    <h2>🎉 Order Placed!</h2>
+    <p id="trackingNumber"></p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function createAccount(event){
+    event.preventDefault();
+    document.getElementById('createAccount').style.display = "none";
+    document.getElementById('shopContent').style.display = "block";
+    alert("🎉 Account created successfully! Welcome to Sweet Haven 🍰");
+  }
+
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+
+  function addToCart(button, basePrice){
+    const cakeDiv = button.parentElement;
+    const cakeName = cakeDiv.querySelector('h3').innerText;
+
+    // Size
+    const sizeSelect = cakeDiv.querySelector('.cakeSize');
+    const sizeText = sizeSelect.options[sizeSelect.selectedIndex].text;
+    const sizePrice = parseInt(sizeSelect.value);
+
+    // Add-ons
+    const addonSelect = cakeDiv.querySelector('.cakeAddons');
+    const selectedAddons = Array.from(addonSelect.selectedOptions);
+    let addonsText = [];
+    let addonsPrice = 0;
+    selectedAddons.forEach(opt => {
+      addonsText.push(opt.text.split(' (+')[0]);
+      addonsPrice += parseInt(opt.value);
+    });
+
+    const totalPrice = basePrice + sizePrice + addonsPrice;
+
+    cart.push({name: cakeName, size: sizeText, addons: addonsText, price: totalPrice});
+
+    // Update receipt
+    const receipt = document.getElementById('receiptContent');
+    if(receipt.innerHTML === "No orders yet.") receipt.innerHTML = "";
+    const orderId = Math.floor(Math.random()*100000);
+    receipt.innerHTML += `<p>Order #${orderId}: ${cakeName} (${sizeText}) ${addonsText.length ? '- Add-ons: '+addonsText.join(', ') : ''} - ₱${totalPrice}</p>`;
+
+    alert(`✅ Added to cart! Total Price: ₱${totalPrice}`);
+  }
+
+  function placeOrder(event){
+    event.preventDefault();
+    if(cart.length === 0){
+      alert("Please add at least one cake to cart!");
+      return;
+    }
+    const tracking = "TRK" + Math.floor(Math.random()*900000+100000);
+    document.getElementById('trackingNumber').innerText = `Tracking Number: ${tracking}`;
+    document.getElementById('orderPopup').style.display = 'flex';
+    cart = [];
+  }
+
+  function closePopup(){
+    document.getElementById('orderPopup').style.display = 'none';
+  }
+
+  function downloadReceipt(){
+    const content = document.getElementById('receiptContent').innerText;
+    const blob = new Blob([content], {type:'text/plain'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = "receipt.txt";
+    link.click();
+  }
+
+  function addReview(){
+    const review = document.getElementById('userReview').value;
+    if(review.trim() !== ""){
+      const div = document.createElement("p");
+      div.textContent = review;
+      document.getElementById("extraReviews").appendChild(div);
+      document.getElementById('userReview').value = "";
+    }
+  }
+</script>
+</body>
+</html>
